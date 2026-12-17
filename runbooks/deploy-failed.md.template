@@ -1,0 +1,32 @@
+# Runbook: deploy failed / not converging
+
+## Symptoms
+
+- Replica(s) not converging on the desired version (drift), swap rolling
+  back repeatedly, or health gate never passing for a new artifact.
+
+## Diagnostics (MCP first)
+
+1. `deployment_status` + drift for the project: which replica, which step.
+2. Build log tail for the artifact; `get_logs` around the failure window.
+3. Host facts for the target server (disk, memory pressure, failed units).
+4. If migrations are involved: is `migrations_pending` advancing? First
+   healthy replica runs them; a wedge here blocks every peer.
+
+## Mitigation
+
+- Bad artifact → pin previous version (rollback is a pin, not a revert).
+- Bad config → correct the config value; `apply_config` rides the next
+  reconcile. Verify observed config hash matches desired on drift.
+- Infra-shaped (host disk/memory) → drain the host via intent, fix host,
+  undrain. Do not hand-delete VMs/images on the host.
+
+## Escalation
+
+TODO(local): on-call rotation, chat channel, response-time expectations.
+
+## Follow-up
+
+Incident review with the failing step + log excerpt; follow-up ticket for
+the root cause (usually a verify/health gap in the build profile, fixable
+upstream — file it against the right repo).

@@ -1,0 +1,26 @@
+# Runbook: certificate expiring / expired
+
+## Symptoms
+
+- TLS errors from clients/monitors, `certificate_status` alert, HAProxy
+  serving an expired cert for a domain.
+
+## Diagnostics (MCP first)
+
+1. Which domain(s), which edge(s): `certificate_status` + public-endpoint
+   probes. Local-only failure ⇒ edge/host problem; everywhere ⇒ issuance.
+2. Was renewal attempted? Check host facts/logs on the issuing host
+   (ACME/DNS-01 errors are usually DNS or rate-limit shaped).
+
+## Mitigation
+
+- Renewal stuck on one host: fix DNS/credentials there, force renewal,
+  verify the new cert on **both** edges (certs are per-host files).
+- Wildcard domains: confirm the DNS-01 TXT path for `*.example.org` works
+  before assuming app-level causes.
+- Expired already: expect client errors until both edges serve the new
+  cert; communicate with affected project owners early (TODO(local): channel).
+
+## Follow-up
+
+Ticket if issuance flapped twice in 30 days — renewal should be boring.

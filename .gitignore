@@ -1,0 +1,35 @@
+# Rendered MCP client config may contain local paths — regenerate, don't commit.
+.mcp.json
+
+# --- Secrets: never commit. Patterns use **/ so they match at any depth
+# (a pattern containing a slash is otherwise anchored at the repo root).
+# Checked by scripts/check-secret-ignores.sh in CI.
+
+# Ansible Vault files and vault passwords
+*.vault
+*.vault.yml
+**/group_vars/vault*
+**/host_vars/**/vault*
+**/*vault-password*
+**/.vault-password*
+**/*-password.txt
+**/*password*.txt
+
+# Private keys and certificates' private halves
+**/id_rsa
+**/id_ecdsa
+**/id_ed25519
+*.pem
+*.key
+*.p12
+
+# WireGuard configs carry private keys (keep *.conf.example trackable)
+**/wg*.conf
+
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example

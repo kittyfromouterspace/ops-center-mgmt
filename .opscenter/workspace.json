@@ -1,0 +1,9 @@
+{
+  "organization": "Example Org",
+  "ops_center_url": "https://ops.example.org",
+  "ticket_provider": "local",
+  "ticket_projects": {
+    "example-app": "EXAMPLE"
+  },
+  "api_key_env": "OPS_CENTER_API_KEY"
+}

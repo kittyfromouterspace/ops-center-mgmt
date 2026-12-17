@@ -1,0 +1,51 @@
+# OpsCenter Management Workspace
+
+Forkable template for an organisation's local OpsCenter layer: everything
+an agent (or human operator) needs to work with *your* OpsCenter install —
+skills, runbook templates, playbook overrides, and the non-secret config
+that points tooling at your fleet.
+
+This repo is **yours**. Fork it (GitHub "Use this template"), rename it for
+your organisation (e.g. `acme-ops-center-mgmt`), and grow the local layer
+here: runbooks under `runbooks/`, Ansible inventory examples under
+`ansible/`, project docs under `docs/`. **Nothing organisation-specific
+belongs in OpsCenter core** — domains, hosts, ticket-project keys and
+runbooks live here, in your fork. Keep secrets out: no API keys, no
+passwords, no vault material in git, ever. Keys come from the operator's
+environment via `scripts/setup-agent.sh`.
+
+Requires: a running OpsCenter instance (core repo:
+[ops-center](../ops-center) or your deployed release).
+
+## First 10 minutes
+
+1. Edit `.opscenter/workspace.json`: your OpsCenter URL (e.g.
+   `https://ops.example.org`), organisation name, ticket provider
+   (`local`, `github`, or `jira`) and project mappings.
+2. Run `scripts/setup-agent.sh` — it renders MCP client config for Claude
+   Code / OpenCode from `workspace.json` and checks for your API key in the
+   environment variable you name there (it never writes the key itself).
+3. Read `CLAUDE.md` (agent entry), then `skills/ops-planning/SKILL.md`.
+
+## Syncing with upstream template
+
+`TEMPLATE_VERSION` records the template release this fork tracks.
+`scripts/sync-template.sh <tag>` fetches the template remote and opens the
+diff for review: upstream changes arrive as a merge you inspect, never
+silently. Your local additions (runbooks, inventory, docs overrides) are in
+files the sync never touches — see the checklist in `docs/playbook/README.md`.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `CLAUDE.md`, `AGENTS.md` | Agent entry points: authority order, MCP-first rules |
+| `.opscenter/workspace.json` | Non-secret per-org config (URL, provider, mappings) |
+| `skills/` | Portable agent skills (planning, deploy, incident, logs, onboarding) |
+| `scripts/setup-agent.sh` | Renders MCP config; verifies key presence without storing it |
+| `runbooks/` | Runbook templates — copy, fill in your procedures, drop `.template` |
+| `docs/playbook/` | Local playbook overrides on top of the upstream playbook |
+| `ansible/` | Skeleton only: example inventory/group_vars with placeholders |
+
+License: Apache-2.0 (template). Your fork's contents are your organisation's
+property; upstream template code remains Apache-2.0.
