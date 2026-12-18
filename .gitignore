@@ -3,7 +3,7 @@
 
 # --- Secrets: never commit. Patterns use **/ so they match at any depth
 # (a pattern containing a slash is otherwise anchored at the repo root).
-# Checked by scripts/check-secret-ignores.sh in CI.
+# Checked by scripts/check-secret-ignores.sh (run it before pushing).
 
 # Ansible Vault files and vault passwords
 *.vault
