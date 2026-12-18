@@ -5,10 +5,19 @@ an agent (or human operator) needs to work with *your* OpsCenter install —
 skills, runbook templates, playbook overrides, and the non-secret config
 that points tooling at your fleet.
 
-This repo is **yours**. Fork it (GitHub "Use this template"), rename it for
-your organisation (e.g. `acme-ops-center-mgmt`), and grow the local layer
-here: runbooks under `runbooks/`, Ansible inventory examples under
-`ansible/`, project docs under `docs/`. **Nothing organisation-specific
+This repo is **yours**. Make a **private** copy that keeps this history (a
+GitHub fork of a public repo is always public, and "Use this template" starts
+an unrelated history that `scripts/sync-template.sh` cannot merge):
+
+    gh repo create <your-org>/ops-center-mgmt --private
+    git clone <this template> ops-center-mgmt && cd ops-center-mgmt
+    git remote rename origin template
+    git remote add origin git@github.com:<your-org>/ops-center-mgmt.git
+    git push -u origin main
+
+Then grow the local layer here: runbooks under `runbooks/`, your fleet
+inventory under `ansible/` (`scripts/new-inventory.sh`), project docs under
+`docs/`. **Nothing organisation-specific
 belongs in OpsCenter core** — domains, hosts, ticket-project keys and
 runbooks live here, in your fork. Keep secrets out: no API keys, no
 passwords, no vault material in git, ever. Keys come from the operator's
@@ -45,7 +54,7 @@ files the sync never touches — see the checklist in `docs/playbook/README.md`.
 | `scripts/setup-agent.sh` | Renders MCP config; verifies key presence without storing it |
 | `runbooks/` | Runbook templates — copy, fill in your procedures, drop `.template` |
 | `docs/playbook/` | Local playbook overrides on top of the upstream playbook |
-| `ansible/` | Skeleton only: example inventory/group_vars with placeholders |
+| `ansible/` | Your fleet inventory, created with `scripts/new-inventory.sh` (keep the fork private) |
 
 License: Apache-2.0 (template). Your fork's contents are your organisation's
 property; upstream template code remains Apache-2.0.

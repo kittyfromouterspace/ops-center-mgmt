@@ -38,7 +38,8 @@ truth lives in your OpsCenter instance, reached over MCP.
   `.opscenter/workspace.json` (read it before assuming anything org-specific).
 - Skills: `skills/` — planning, deploy, incident, logs, project onboarding.
 - Runbooks: `runbooks/` — one file per procedure; monitoring rules link here.
-- Local Ansible skeleton: `ansible/` (examples only; real inventory is yours).
+- Fleet inventory: `ansible/inventories/<name>/` (created with
+  `scripts/new-inventory.sh`; secrets only in the git-ignored vault).
 
 Org-specific facts (hosts, domains, contacts, Jira projects) belong in this
 fork — never upstream in OpsCenter core.

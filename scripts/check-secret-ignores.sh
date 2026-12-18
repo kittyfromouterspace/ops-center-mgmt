@@ -7,6 +7,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 must_ignore=(
+  "ansible/inventories/production/group_vars/vault.yml"
   "ansible/group_vars/vault.yml"
   "ansible/group_vars/vault_prod.yml"
   "ansible/inventory/group_vars/vault.yml"
@@ -27,8 +28,9 @@ must_ignore=(
 
 must_track=(
   ".env.example"
-  "ansible/group_vars/all.example.yml"
-  "ansible/inventory/example-hosts.yml"
+  "ansible/inventories/production/hosts.yml"
+  "ansible/inventories/production/group_vars/all.yml"
+  "ansible/inventories/production/group_vars/compute.yml"
 )
 
 fail=0
