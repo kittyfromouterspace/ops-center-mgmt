@@ -3,13 +3,15 @@
 # operator's OpsCenter API key.
 #
 # Usage: scripts/setup-agent.sh [--client claude|opencode|print]
-#   claude    writes .mcp.json (Claude Code project scope)
+#   claude    writes .mcp.json (Claude Code project scope); commit it
 #   opencode  writes/merges opencode.json snippet
 #   print     prints the snippet to stdout (default when no client found)
 #
 # The key is read from the env var named in .opscenter/workspace.json
 # (api_key_env, default OPS_CENTER_API_KEY). It is referenced by name in the
-# rendered config so the secret itself never lands in this repo.
+# rendered config so the secret itself never lands in this repo. Commit the
+# rendered .mcp.json: everyone working here then gets this installation's
+# server, over any user-wide one of the same name.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -46,7 +48,7 @@ EOF
 case "$client" in
   claude)
     printf '%s\n' "$snippet" > "$root/.mcp.json"
-    echo "wrote $root/.mcp.json (key referenced via \$$key_env, not stored)"
+    echo "wrote $root/.mcp.json (key referenced via \$$key_env, not stored) — commit it"
     ;;
   opencode)
     echo "Merge into opencode.json (key referenced via \$$key_env):"
