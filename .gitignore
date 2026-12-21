@@ -1,5 +1,6 @@
-# Rendered MCP client config may contain local paths — regenerate, don't commit.
-.mcp.json
+# .mcp.json is committed: scripts/setup-agent.sh renders it with the API key
+# as a ${VAR} reference, and scripts/check-secret-ignores.sh rejects a literal
+# credential in it.
 
 # --- Secrets: never commit. Patterns use **/ so they match at any depth
 # (a pattern containing a slash is otherwise anchored at the repo root).

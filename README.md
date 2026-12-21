@@ -31,9 +31,13 @@ Requires: a running OpsCenter instance (core repo:
 1. Edit `.opscenter/workspace.json`: your OpsCenter URL (e.g.
    `https://ops.example.org`), organisation name, ticket provider
    (`local`, `github`, or `jira`) and project mappings.
-2. Run `scripts/setup-agent.sh` — it renders MCP client config for Claude
-   Code / OpenCode from `workspace.json` and checks for your API key in the
-   environment variable you name there (it never writes the key itself).
+2. Run `scripts/setup-agent.sh --client claude` — it renders MCP client
+   config (`.mcp.json`) from `workspace.json` and checks for your API key in
+   the environment variable you name there (it never writes the key itself).
+   Commit `.mcp.json`: it holds the URL and the variable's name, so everyone
+   working in this repo reaches your installation, even with another
+   `ops-center` server configured user-wide. Each operator exports their own
+   key; `scripts/check-secret-ignores.sh` rejects a literal one in the file.
 3. Read `CLAUDE.md` (agent entry), then `skills/ops-planning/SKILL.md`.
 
 ## Syncing with upstream template
@@ -51,7 +55,8 @@ files the sync never touches — see the checklist in `docs/playbook/README.md`.
 | `CLAUDE.md`, `AGENTS.md` | Agent entry points: authority order, MCP-first rules |
 | `.opscenter/workspace.json` | Non-secret per-org config (URL, provider, mappings) |
 | `skills/` | Portable agent skills (planning, deploy, incident, logs, onboarding) |
-| `scripts/setup-agent.sh` | Renders MCP config; verifies key presence without storing it |
+| `scripts/setup-agent.sh` | Renders MCP config (commit `.mcp.json`); verifies key presence without storing it |
+| `scripts/check-secret-ignores.sh` | Secret paths stay ignored; committed MCP config holds no literal credential |
 | `runbooks/` | Runbook templates — copy, fill in your procedures, drop `.template` |
 | `docs/playbook/` | Local playbook overrides on top of the upstream playbook |
 | `ansible/` | Your fleet inventory, created with `scripts/new-inventory.sh` (keep the fork private) |
